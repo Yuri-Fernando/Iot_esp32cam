@@ -1,78 +1,312 @@
-# Iot_esp32cam (Projeto TCC de Pós em IoT Lato Senso)
-Segurança Inteligente para Residências: Desenvolvimento de um Sistema IoT para Vigilância e Controle de Segurança em uma Residência com ESP32-CAM PIR Motion Detection &amp; Streaming Server.
+# Iot_esp32cam
 
-ESP32-CAM PIR Motion Detection & Streaming Server
+## Segurança Inteligente para Residências — ESP32-CAM + PIR
 
-Este projeto utiliza o ESP32-CAM para capturar imagens e realizar streaming em tempo real. Integrado com um sensor PIR (Passive Infrared), o sistema detecta movimentos e, ao identificá-los, captura e exibe uma imagem. O servidor web incorporado permite controle remoto do ESP32-CAM, visualização do status do sensor PIR, captura de imagens e streaming ao vivo da câmera.
-Funcionalidades
+Projeto de **TCC de Pós-graduação em IoT (Lato Sensu)** voltado ao desenvolvimento de um sistema IoT para monitoramento e controle de segurança residencial utilizando **ESP32-CAM** e sensor **PIR (Passive Infrared)**.
 
-    Detecção de Movimento: Ao detectar movimento, o sensor PIR aciona a captura automática de uma imagem pela câmera.
-    Página de Status: Exibe o status do sensor PIR (se o movimento foi detectado) e mostra a última imagem capturada.
-    Captura de Imagem: Permite capturar uma nova imagem diretamente via navegador.
-    Streaming ao Vivo: Exibe um feed contínuo de imagens JPEG da câmera em tempo real.
+A aplicação integra detecção de movimento, captura de imagens e streaming em tempo real em um servidor web embarcado, permitindo acompanhar o estado do sensor e controlar a câmera remotamente pela rede Wi-Fi.
 
-Requisitos
-Hardware
+---
 
-    ESP32-CAM
-    Sensor PIR (conectado ao pino 13 do ESP32)
+## Sobre o projeto
 
-Software
+O sistema utiliza o **ESP32-CAM** para captura e transmissão de imagens e um sensor PIR para detecção de movimento.
 
-    Arduino IDE ou PlatformIO
-    Bibliotecas para ESP32:
-        esp_camera.h
-        WiFi.h
-        esp_http_server.h
+Quando um movimento é identificado, o sensor aciona automaticamente a captura de uma imagem, que passa a ser disponibilizada pela interface web. O servidor HTTP embarcado também permite realizar capturas manuais, consultar o estado do sensor e visualizar o streaming contínuo da câmera.
 
-Descrição do Código
+O projeto demonstra a integração entre **IoT, sistemas embarcados, sensores, visão baseada em câmera, comunicação Wi-Fi e serviços web embarcados** em um único dispositivo.
 
-    Conexão Wi-Fi: O ESP32 se conecta a uma rede Wi-Fi usando as credenciais fornecidas no código.
-    Configuração da Câmera: Inicializa a câmera ESP32 com a configuração necessária para capturar imagens.
-    Detecção de Movimento: O sensor PIR detecta movimento, atualizando a variável motionDetected e exibindo uma mensagem no console.
-    Captura de Imagem: Uma imagem é capturada quando o movimento é detectado.
-    Servidor Web: Um servidor HTTP é iniciado na porta 80, aguardando requisições de clientes.
-    Respostas do Servidor: O servidor responde a diferentes requisições HTTP:
-        /capture: Captura uma imagem e exibe uma página HTML com a imagem.
-        /stream: Envia o feed de imagens JPEG capturadas como um fluxo de dados contínuo.
-        /status: Retorna o status do sensor PIR (se o movimento foi detectado ou não).
-        404 Not Found: Para requisições não reconhecidas, retorna uma mensagem de erro.
-    Interface Web: A interface web permite visualizar o status do movimento, capturar imagens e assistir ao streaming ao vivo da câmera.
+---
 
-Como Usar
-1. Configurar o ESP32
+## Funcionalidades
 
-    Abra o código no Arduino IDE ou PlatformIO.
-    Defina seu SSID e senha Wi-Fi nas variáveis ssid e password no código.
+* **Detecção de movimento:** o sensor PIR identifica movimentações no ambiente.
+* **Captura automática:** um evento de movimento dispara a captura de uma imagem.
+* **Captura manual:** permite solicitar uma nova imagem diretamente pelo navegador.
+* **Página de status:** apresenta o estado atual do sensor PIR e a última imagem capturada.
+* **Streaming ao vivo:** disponibiliza um fluxo contínuo de imagens JPEG da câmera.
+* **Servidor web embarcado:** permite controlar e consultar o dispositivo pela rede.
+* **Acesso via navegador:** as funcionalidades são disponibilizadas por endpoints HTTP.
 
-2. Configuração da Câmera
+---
 
-    O código está configurado para um modelo comum de ESP32-CAM. Caso esteja usando um modelo diferente, ajuste os pinos de conexão conforme a sua câmera.
+## Arquitetura
 
-3. Carregar o Código
+```text
+                   ┌────────────────────┐
+                   │      Sensor PIR    │
+                   │ Detecção de evento │
+                   └─────────┬──────────┘
+                             │
+                             ▼
+┌──────────────┐      ┌──────────────────┐
+│  ESP32-CAM   │─────▶│ Processamento    │
+│   Câmera     │      │ e controle       │
+└──────┬───────┘      └────────┬─────────┘
+       │                        │
+       │                        ▼
+       │               ┌──────────────────┐
+       └──────────────▶│ Servidor HTTP    │
+                       │ Embarcado        │
+                       └────────┬─────────┘
+                                │
+                                ▼
+                       ┌──────────────────┐
+                       │ Navegador / Web  │
+                       │ Status / Capture │
+                       │ Stream           │
+                       └──────────────────┘
+```
 
-    Conecte o ESP32 ao computador e selecione a placa correta no Arduino IDE.
-    Carregue o código para o ESP32.
+---
 
-4. Conectar-se à Rede Wi-Fi
+## Endpoints HTTP
 
-    Após carregar o código, o ESP32 se conectará à rede Wi-Fi e exibirá o endereço IP no monitor serial. Use esse IP para acessar o servidor web via navegador.
+O servidor web embarcado disponibiliza diferentes rotas para interação com o sistema:
 
-5. Usar a Interface Web
+| Endpoint        | Função                                         |
+| --------------- | ---------------------------------------------- |
+| `/capture`      | Captura uma imagem e disponibiliza o resultado |
+| `/stream`       | Transmite o fluxo contínuo de imagens JPEG     |
+| `/status`       | Retorna o estado atual do sensor PIR           |
+| `404 Not Found` | Resposta para rotas não reconhecidas           |
 
-    Acessar o IP: Após a inicialização, o ESP32 exibirá o endereço IP no monitor serial. Acesse o IP em um navegador (exemplo: http://192.168.x.x).
+---
 
-    Status: Visualize o status do sensor PIR (se movimento foi detectado ou não) e a última imagem capturada.
+## Tecnologias utilizadas
 
-    Captura de Imagem: Permite capturar uma nova imagem diretamente na interface.
+### Hardware
 
-    Streaming: Exibe o feed de vídeo ao vivo da câmera.
+* ESP32-CAM
+* Sensor PIR
+* Sensor conectado ao pino **GPIO 13** do ESP32
 
-6. Sensor PIR
+### Software
 
-    Se o sensor PIR detectar movimento, o sistema capturará uma imagem automaticamente e atualizará o status na página.
+* Arduino IDE ou PlatformIO
+* Arduino C/C++
+* Wi-Fi embarcado
+* Servidor HTTP embarcado
 
-Considerações
+### Bibliotecas
 
-    O streaming em tempo real pode ser afetado pela qualidade da rede Wi-Fi e pelas limitações de processamento do ESP32.
-    Caso utilize uma configuração de hardware diferente, ajuste os pinos da câmera conforme necessário.
+* `esp_camera.h`
+* `WiFi.h`
+* `esp_http_server.h`
+
+---
+
+## Fluxo de funcionamento
+
+O funcionamento do sistema segue o seguinte fluxo:
+
+```text
+Inicialização
+     ↓
+Conexão Wi-Fi
+     ↓
+Inicialização da câmera
+     ↓
+Inicialização do sensor PIR
+     ↓
+Servidor HTTP
+     ↓
+Monitoramento do ambiente
+     ↓
+Movimento detectado?
+   ↙         ↘
+ Não          Sim
+ ↓             ↓
+Continua     Captura da imagem
+ monitorando      ↓
+                  ↓
+           Atualiza status
+                  ↓
+           Disponibiliza na Web
+```
+
+---
+
+## Como executar o projeto
+
+### 1. Pré-requisitos
+
+Você precisará de:
+
+* ESP32-CAM
+* Sensor PIR
+* Arduino IDE ou PlatformIO
+* Cabo/interface de gravação compatível com a placa
+* Rede Wi-Fi disponível
+
+---
+
+### 2. Configurar a rede Wi-Fi
+
+No código-fonte, configure as credenciais da rede:
+
+```cpp
+const char* ssid = "SEU_WIFI";
+const char* password = "SUA_SENHA";
+```
+
+> **Importante:** não publique credenciais reais no repositório. Utilize placeholders ou variáveis de configuração.
+
+---
+
+### 3. Configurar a câmera
+
+O projeto utiliza uma configuração compatível com um modelo comum de ESP32-CAM.
+
+Caso esteja utilizando uma placa diferente, ajuste a configuração dos pinos da câmera conforme o hardware utilizado.
+
+---
+
+### 4. Compilar e gravar
+
+1. Abra o projeto na Arduino IDE ou PlatformIO.
+2. Selecione a placa ESP32 correspondente.
+3. Configure a porta serial.
+4. Compile o projeto.
+5. Grave o firmware no ESP32-CAM.
+
+---
+
+### 5. Obter o endereço IP
+
+Após a inicialização:
+
+1. Abra o Monitor Serial.
+2. Aguarde a conexão com a rede Wi-Fi.
+3. Identifique o endereço IP informado pelo ESP32.
+
+Exemplo:
+
+```text
+192.168.x.x
+```
+
+---
+
+### 6. Acessar a interface
+
+Abra o endereço IP no navegador:
+
+```text
+http://192.168.x.x
+```
+
+A partir da interface web é possível:
+
+* consultar o estado do sensor;
+* visualizar a última imagem;
+* solicitar uma nova captura;
+* acessar o streaming da câmera.
+
+---
+
+## Descrição da implementação
+
+### Conexão Wi-Fi
+
+O ESP32 realiza a conexão com a rede configurada no firmware e disponibiliza o endereço IP utilizado para acesso ao sistema.
+
+### Configuração da câmera
+
+O módulo de câmera é inicializado com os parâmetros necessários para captura de imagens no ESP32-CAM.
+
+### Detecção de movimento
+
+O sensor PIR monitora continuamente o ambiente. Quando um movimento é detectado, o firmware atualiza o estado do sistema e aciona uma captura de imagem.
+
+### Captura de imagem
+
+A captura pode ocorrer de duas formas:
+
+* automaticamente após a detecção de movimento;
+* manualmente por meio do endpoint `/capture`.
+
+### Servidor web
+
+O sistema inicializa um servidor HTTP na porta **80**, responsável por processar as requisições recebidas e disponibilizar os recursos da aplicação.
+
+### Streaming
+
+O endpoint `/stream` utiliza imagens JPEG capturadas continuamente para disponibilizar um fluxo de vídeo pela rede.
+
+### Status
+
+O endpoint `/status` permite consultar o estado do sensor PIR e verificar se houve detecção de movimento.
+
+---
+
+## Organização do projeto
+
+A estrutura do código é organizada em torno dos principais componentes do sistema:
+
+```text
+Iot_esp32cam/
+├── src/
+│   └── main.cpp
+├── README.md
+└── ...
+```
+
+A implementação concentra a lógica de:
+
+* configuração do hardware;
+* conexão Wi-Fi;
+* inicialização da câmera;
+* leitura do sensor PIR;
+* captura de imagens;
+* servidor HTTP;
+* endpoints de controle;
+* streaming de imagens.
+
+> Ajuste a árvore acima caso seu repositório possua uma estrutura diferente.
+
+---
+
+## O que este projeto demonstra
+
+* Desenvolvimento de aplicações IoT com ESP32;
+* Programação de sistemas embarcados em C/C++;
+* Integração entre sensores e atuadores/câmeras;
+* Comunicação Wi-Fi em dispositivos embarcados;
+* Implementação de servidor HTTP embarcado;
+* Desenvolvimento de endpoints para interação com dispositivos;
+* Captura e transmissão de imagens;
+* Processamento orientado a eventos;
+* Integração entre hardware, firmware e interface web;
+* Desenvolvimento de soluções de monitoramento remoto.
+
+---
+
+## Limitações e considerações
+
+* A qualidade do streaming depende das condições da rede Wi-Fi.
+* O desempenho da câmera está limitado pelos recursos computacionais e de memória do ESP32-CAM.
+* Diferentes modelos de ESP32-CAM podem exigir ajustes na configuração dos pinos.
+* O sistema depende de conectividade com a rede local para acesso à interface web.
+* O protótipo não implementa, por padrão, mecanismos avançados de autenticação ou criptografia de acesso.
+
+---
+
+## Melhorias futuras
+
+* Autenticação de usuários na interface web;
+* Comunicação segura com HTTPS;
+* Armazenamento remoto das imagens;
+* Notificações automáticas após eventos de movimento;
+* Integração com plataformas IoT;
+* Registro histórico dos eventos detectados;
+* Controle de acesso e gerenciamento de múltiplos dispositivos;
+* Integração com outros sensores de automação residencial.
+
+---
+
+## Status
+
+**Concluído — projeto acadêmico aplicado / TCC de Pós-graduação em IoT.**
+
+O projeto permanece disponível para evolução e experimentação com novas funcionalidades de monitoramento, automação e segurança residencial.
