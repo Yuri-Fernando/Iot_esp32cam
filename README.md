@@ -2,7 +2,7 @@
 
 ### Arduino C/C++ · ESP32-CAM · Sensor PIR · Wi-Fi · esp_http_server · Arduino IDE / PlatformIO
 
-![plataforma](https://img.shields.io/badge/plataforma-ESP32--CAM-4a5563) ![license](https://img.shields.io/badge/license-n%C3%A3o%20definida-4a5563)
+![plataforma](https://img.shields.io/badge/plataforma-ESP32--CAM-4a5563) ![license](https://img.shields.io/badge/license-MIT-4a5563)
 
 ## Status
 
@@ -338,4 +338,4 @@ Sistemas Embarcados · Projeto de Hardware · Pesquisa e Desenvolvimento
 
 ## Licença
 
-Sem licença definida no repositório; todos os direitos reservados ao autor.
+MIT — ver [LICENSE](LICENSE).
