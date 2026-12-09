@@ -1,6 +1,16 @@
-# Iot_esp32cam
+# 📷 Iot_esp32cam — segurança inteligente para residências com ESP32-CAM + PIR, da detecção de movimento ao streaming web
 
-## Segurança Inteligente para Residências — ESP32-CAM + PIR
+### Arduino C/C++ · ESP32-CAM · Sensor PIR · Wi-Fi · esp_http_server · Arduino IDE / PlatformIO
+
+![plataforma](https://img.shields.io/badge/plataforma-ESP32--CAM-4a5563) ![license](https://img.shields.io/badge/license-n%C3%A3o%20definida-4a5563)
+
+## Status
+
+🟢 **Concluído — projeto acadêmico aplicado / TCC de Pós-graduação em IoT.** Firmware com detecção de movimento por PIR, captura automática e manual, página de status e streaming JPEG em servidor HTTP embarcado, em duas versões (`esp32cam_v1.ino` e `esp32cam.v2.ino`). Sem testes automatizados versionados.
+
+---
+
+## Descrição / Contexto
 
 Projeto de **TCC de Pós-graduação em IoT (Lato Sensu)** voltado ao desenvolvimento de um sistema IoT para monitoramento e controle de segurança residencial utilizando **ESP32-CAM** e sensor **PIR (Passive Infrared)**.
 
@@ -8,7 +18,7 @@ A aplicação integra detecção de movimento, captura de imagens e streaming em
 
 ---
 
-## Sobre o projeto
+### Sobre o projeto
 
 O sistema utiliza o **ESP32-CAM** para captura e transmissão de imagens e um sensor PIR para detecção de movimento.
 
@@ -18,7 +28,7 @@ O projeto demonstra a integração entre **IoT, sistemas embarcados, sensores, v
 
 ---
 
-## Funcionalidades
+## ⚙️ Funcionalidades
 
 * **Detecção de movimento:** o sensor PIR identifica movimentações no ambiente.
 * **Captura automática:** um evento de movimento dispara a captura de uma imagem.
@@ -30,7 +40,7 @@ O projeto demonstra a integração entre **IoT, sistemas embarcados, sensores, v
 
 ---
 
-## Arquitetura
+## 🏗️ Arquitetura
 
 ```text
                    ┌────────────────────┐
@@ -60,12 +70,13 @@ O projeto demonstra a integração entre **IoT, sistemas embarcados, sensores, v
 
 ---
 
-## Endpoints HTTP
+## 🌐 Endpoints HTTP
 
 O servidor web embarcado disponibiliza diferentes rotas para interação com o sistema:
 
 | Endpoint        | Função                                         |
 | --------------- | ---------------------------------------------- |
+| `/`             | Página principal com o estado do sensor e a última imagem |
 | `/capture`      | Captura uma imagem e disponibiliza o resultado |
 | `/stream`       | Transmite o fluxo contínuo de imagens JPEG     |
 | `/status`       | Retorna o estado atual do sensor PIR           |
@@ -73,7 +84,7 @@ O servidor web embarcado disponibiliza diferentes rotas para interação com o s
 
 ---
 
-## Tecnologias utilizadas
+## 🛠️ Tecnologias
 
 ### Hardware
 
@@ -96,7 +107,7 @@ O servidor web embarcado disponibiliza diferentes rotas para interação com o s
 
 ---
 
-## Fluxo de funcionamento
+## ⚙️ Funcionamento — Fluxo
 
 O funcionamento do sistema segue o seguinte fluxo:
 
@@ -127,7 +138,7 @@ Continua     Captura da imagem
 
 ---
 
-## Como executar o projeto
+## ▶️ Como rodar localmente
 
 ### 1. Pré-requisitos
 
@@ -164,7 +175,7 @@ Caso esteja utilizando uma placa diferente, ajuste a configuração dos pinos da
 
 ### 4. Compilar e gravar
 
-1. Abra o projeto na Arduino IDE ou PlatformIO.
+1. Abra o projeto na Arduino IDE ou PlatformIO ([`esp32cam.v2.ino`](esp32cam.v2.ino) é a versão mais recente; [`esp32cam_v1.ino`](esp32cam_v1.ino) é a primeira versão).
 2. Selecione a placa ESP32 correspondente.
 3. Configure a porta serial.
 4. Compile o projeto.
@@ -240,19 +251,16 @@ O endpoint `/status` permite consultar o estado do sensor PIR e verificar se hou
 
 ---
 
-## Organização do projeto
-
-A estrutura do código é organizada em torno dos principais componentes do sistema:
+## 📁 Estrutura do repositório
 
 ```text
 Iot_esp32cam/
-├── src/
-│   └── main.cpp
-├── README.md
-└── ...
+├── esp32cam_v1.ino    # primeira versão do firmware
+├── esp32cam.v2.ino    # versão atual: PIR no GPIO 13, rotas /, /stream, /capture, /status
+└── README.md
 ```
 
-A implementação concentra a lógica de:
+Cada sketch concentra a lógica de:
 
 * configuração do hardware;
 * conexão Wi-Fi;
@@ -262,8 +270,6 @@ A implementação concentra a lógica de:
 * servidor HTTP;
 * endpoints de controle;
 * streaming de imagens.
-
-> Ajuste a árvore acima caso seu repositório possua uma estrutura diferente.
 
 ---
 
@@ -282,7 +288,7 @@ A implementação concentra a lógica de:
 
 ---
 
-## Limitações e considerações
+## ⚠️ Limitações e considerações
 
 * A qualidade do streaming depende das condições da rede Wi-Fi.
 * O desempenho da câmera está limitado pelos recursos computacionais e de memória do ESP32-CAM.
@@ -292,7 +298,13 @@ A implementação concentra a lógica de:
 
 ---
 
-## Melhorias futuras
+## 🗺️ Roadmap
+
+**F0 — Protótipo do TCC** ✅ Concluída — firmware v1 e v2 com PIR, captura, status e streaming.
+
+**F1 — Melhorias futuras** ⏳ Planejada — itens abaixo, nenhum implementado nesta versão.
+
+### 🔮 Melhorias futuras
 
 * Autenticação de usuários na interface web;
 * Comunicação segura com HTTPS;
@@ -307,6 +319,23 @@ A implementação concentra a lógica de:
 
 ## Status
 
-**Concluído — projeto acadêmico aplicado / TCC de Pós-graduação em IoT.**
+🟢 **Concluído — projeto acadêmico aplicado / TCC de Pós-graduação em IoT.**
 
 O projeto permanece disponível para evolução e experimentação com novas funcionalidades de monitoramento, automação e segurança residencial.
+
+---
+
+## 🤖 Autor
+
+**Yuri Fernando Dubbern**
+
+Engenharia Elétrica · Ciência da Computação · Inteligência Artificial ·
+Sistemas Embarcados · Projeto de Hardware · Pesquisa e Desenvolvimento
+
+[LinkedIn](https://www.linkedin.com/in/yuridubbern) · [GitHub](https://github.com/Yuri-Fernando) · [Lattes](http://lattes.cnpq.br/7151392692642166) · [Linktree](https://linktr.ee/yuri.f.dubbern)
+
+---
+
+## Licença
+
+Sem licença definida no repositório; todos os direitos reservados ao autor.
