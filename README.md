@@ -42,30 +42,13 @@ O projeto demonstra a integração entre **IoT, sistemas embarcados, sensores, v
 
 ## 🏗️ Arquitetura
 
-```text
-                   ┌────────────────────┐
-                   │      Sensor PIR    │
-                   │ Detecção de evento │
-                   └─────────┬──────────┘
-                             │
-                             ▼
-┌──────────────┐      ┌──────────────────┐
-│  ESP32-CAM   │─────▶│ Processamento    │
-│   Câmera     │      │ e controle       │
-└──────┬───────┘      └────────┬─────────┘
-       │                        │
-       │                        ▼
-       │               ┌──────────────────┐
-       └──────────────▶│ Servidor HTTP    │
-                       │ Embarcado        │
-                       └────────┬─────────┘
-                                │
-                                ▼
-                       ┌──────────────────┐
-                       │ Navegador / Web  │
-                       │ Status / Capture │
-                       │ Stream           │
-                       └──────────────────┘
+```mermaid
+flowchart TB
+    pir["Sensor PIR<br/>Detecção de evento"] --> proc["Processamento e controle"]
+    cam["ESP32-CAM<br/>Câmera"] --> proc
+    cam --> http["Servidor HTTP Embarcado"]
+    proc --> http
+    http --> web["Navegador / Web<br/>Status / Capture / Stream"]
 ```
 
 ---
@@ -111,29 +94,18 @@ O servidor web embarcado disponibiliza diferentes rotas para interação com o s
 
 O funcionamento do sistema segue o seguinte fluxo:
 
-```text
-Inicialização
-     ↓
-Conexão Wi-Fi
-     ↓
-Inicialização da câmera
-     ↓
-Inicialização do sensor PIR
-     ↓
-Servidor HTTP
-     ↓
-Monitoramento do ambiente
-     ↓
-Movimento detectado?
-   ↙         ↘
- Não          Sim
- ↓             ↓
-Continua     Captura da imagem
- monitorando      ↓
-                  ↓
-           Atualiza status
-                  ↓
-           Disponibiliza na Web
+```mermaid
+flowchart TB
+    a["Inicialização"] --> b["Conexão Wi-Fi"]
+    b --> c["Inicialização da câmera"]
+    c --> d["Inicialização do sensor PIR"]
+    d --> e["Servidor HTTP"]
+    e --> f["Monitoramento do ambiente"]
+    f --> g{"Movimento detectado?"}
+    g -->|"Não"| h["Continua monitorando"]
+    g -->|"Sim"| i["Captura da imagem"]
+    i --> j["Atualiza status"]
+    j --> k["Disponibiliza na Web"]
 ```
 
 ---
