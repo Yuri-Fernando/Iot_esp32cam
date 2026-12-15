@@ -228,7 +228,7 @@ O endpoint `/status` permite consultar o estado do sensor PIR e verificar se hou
 ```text
 Iot_esp32cam/
 ├── esp32cam_v1.ino    # primeira versão do firmware
-├── esp32cam.v2.ino    # versão atual: PIR no GPIO 13, rotas /, /stream, /capture, /status
+├── esp32cam.v2.ino    # atual: PIR no GPIO 13 + rotas HTTP
 └── README.md
 ```
 
