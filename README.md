@@ -43,7 +43,7 @@ O projeto demonstra a integração entre **IoT, sistemas embarcados, sensores, v
 ## 🏗️ Arquitetura
 
 ```mermaid
-flowchart TB
+flowchart LR
     pir["Sensor PIR<br/>Detecção de evento"] --> proc["Processamento e controle"]
     cam["ESP32-CAM<br/>Câmera"] --> proc
     cam --> http["Servidor HTTP Embarcado"]
@@ -96,16 +96,17 @@ O funcionamento do sistema segue o seguinte fluxo:
 
 ```mermaid
 flowchart TB
-    a["Inicialização"] --> b["Conexão Wi-Fi"]
-    b --> c["Inicialização da câmera"]
-    c --> d["Inicialização do sensor PIR"]
-    d --> e["Servidor HTTP"]
-    e --> f["Monitoramento do ambiente"]
-    f --> g{"Movimento detectado?"}
-    g -->|"Não"| h["Continua monitorando"]
-    g -->|"Sim"| i["Captura da imagem"]
-    i --> j["Atualiza status"]
-    j --> k["Disponibiliza na Web"]
+    subgraph ini["Inicialização"]
+        direction LR
+        a["Boot"] --> b["Conexão Wi-Fi"] --> c["Câmera"] --> d["Sensor PIR"] --> e["Servidor HTTP"]
+    end
+    subgraph loop["Ciclo de monitoramento"]
+        direction LR
+        f["Monitora o ambiente"] --> g{"Movimento?"}
+        g -->|"Não"| h["Continua monitorando"]
+        g -->|"Sim"| i["Captura a imagem"] --> j["Atualiza status"] --> k["Disponibiliza na Web"]
+    end
+    ini --> loop
 ```
 
 ---
@@ -227,21 +228,14 @@ O endpoint `/status` permite consultar o estado do sensor PIR e verificar se hou
 
 ```text
 Iot_esp32cam/
-├── esp32cam_v1.ino    # primeira versão do firmware
-├── esp32cam.v2.ino    # atual: PIR no GPIO 13 + rotas HTTP
-└── README.md
+├── esp32cam_v1.ino         # primeira versão do firmware
+├── esp32cam.v2.ino         # atual: PIR no GPIO 13 + rotas HTTP
+└── LICENSE · README.md
 ```
 
-Cada sketch concentra a lógica de:
+Cada sketch concentra configuração do hardware, Wi-Fi, câmera, leitura do PIR, captura, servidor HTTP, endpoints de controle e streaming.
 
-* configuração do hardware;
-* conexão Wi-Fi;
-* inicialização da câmera;
-* leitura do sensor PIR;
-* captura de imagens;
-* servidor HTTP;
-* endpoints de controle;
-* streaming de imagens.
+Não versionado: as credenciais de Wi-Fi reais (o sketch usa placeholders a preencher antes de gravar) e as imagens capturadas pela câmera.
 
 ---
 
